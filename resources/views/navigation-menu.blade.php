@@ -12,7 +12,7 @@
 
                
                 <div class="space-x-8 sm:-my-px sm:ms-10 sm:flex align-items-center justify-content-center">
-                  <h2 class="h2">{{ auth()->user()->role->name }}</h2>
+                  <h2 class="h2">{{ __(auth()->user()->role->name) }}</h2>
                 </div>
             </div>
             

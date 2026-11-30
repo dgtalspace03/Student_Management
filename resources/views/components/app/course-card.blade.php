@@ -37,7 +37,7 @@
                 {{ $price > 0 ? '$' . number_format($price, 2) : 'Free' }}
                 @endif
             </span>
-            <a href="{{ route('course-details',$slug) }}" class="btn btn-primary btn-sm">View Details</a>
+            <a href="{{ route('course-details',$slug) }}" class="btn btn-primary btn-sm">{{ __("View Details") }}</a>
         </div>
     </div>
 </div>

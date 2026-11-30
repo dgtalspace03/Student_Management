@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Enum\OrderStatus;
+use App\Mail\EnrollmentSuccessMail;
 use App\Models\Enrollment;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Stripe\Checkout\Session;
 use Stripe\Exception\SignatureVerificationException;
 use Stripe\Webhook;
@@ -41,7 +44,7 @@ class StripeWebhookController extends Controller
 
     private function handlePaid(Session $session): void
     {
-        
+
         Log::info('handlePaid called', [
             'payment_status' => $session->payment_status,
             'order_id'       => $session->metadata->order_id ?? null,
@@ -82,12 +85,15 @@ class StripeWebhookController extends Controller
                     'order_id' => $order->id,
                 ],
             );
+            $user = $order->user;
+            $course = $order->course;
+            Mail::to($user->email)->queue(new EnrollmentSuccessMail($user, $course));
         });
     }
     private function handleExpired(Session $session): void
-{
-    Order::where('stripe_session_id', $session->id)
-        ->where('status', OrderStatus::Pending)
-        ->update(['status' => OrderStatus::Expired]);
-}
+    {
+        Order::where('stripe_session_id', $session->id)
+            ->where('status', OrderStatus::Pending)
+            ->update(['status' => OrderStatus::Expired]);
+    }
 }

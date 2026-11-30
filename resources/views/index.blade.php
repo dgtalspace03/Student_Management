@@ -1,4 +1,4 @@
 <x-layouts::student >
      
-   <livewire:student.showcourse :heading="__('home.all_courses')" :isMyCourse="false"/>
+   <livewire:student.showcourse :heading="__('All courses')" :isMyCourse="false"/>
 </x-layouts::student>

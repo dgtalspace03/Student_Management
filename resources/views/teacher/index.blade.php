@@ -3,10 +3,10 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h2 class="h2 mb-0">My courses</h2>
-            <small class="text-muted">Courses assigned to you</small>
+            <h2 class="h2 mb-0">{{ __("My courses") }}</h2>
+            <small class="text-muted">{{ __("Courses assigned to you") }}</small>
         </div>
-        <span class="badge text-bg-secondary fs-6">{{ $teacher->courses->count() }} courses</span>
+        <span class="badge text-bg-secondary fs-6">{{ $teacher->courses->count() }} {{ __("courses") }}</span>
     </div>
 
     <div class="row g-4">
@@ -24,8 +24,8 @@
                         </p>
                         <div class="mt-auto d-flex justify-content-between align-items-center">
                             <small class="text-muted">{{ $course->students->count() }} students</small>
-                            <a href="{{ route('teacher-course-details', $course->slug) }}" class="btn btn-sm btn-primary">View
-                                details</a>
+                            <a href="{{ route('teacher-course-details', $course->slug) }}" class="btn btn-sm btn-primary">
+                                {{ __("View Details") }}</a>
                         </div>
                     </div>
                 </div>

@@ -20,7 +20,7 @@ new class extends Component {
 <div class="col-lg-8">
     <div class="card shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center gap-2">
-            <span class="fw-semibold">All categories <span class="text-muted fw-normal">(10)</span></span>
+            <span class="fw-semibold">All categories <span class="text-muted fw-normal">({{ $this->all_categories->count() }})</span></span>
             <input type="text" class="form-control form-control-sm" style="max-width:200px;"
                 placeholder="Search category" wire:model.live.debounce.300ms="search">
         </div>
@@ -42,7 +42,7 @@ new class extends Component {
                             <td>{{ $loop->index + 1 }}</td>
                             <td>{{ $category->name }}</td>
                             <td class="text-muted">{{ $category->slug }}</td>
-                            <td><span class="badge text-bg-secondary">{{ count($category->courses) }} courses</span>
+                            <td><span class="badge text-bg-secondary">{{ $category->courses->count() }} courses</span>
                             </td>
                             <td class="text-end d-flex align-items-center justify-content-end gap-2">
 

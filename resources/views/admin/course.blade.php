@@ -35,9 +35,18 @@
                                 <td><a class="btn btn-secondary" href="{{ route('admin-course-teacher', $course->slug) }}">Manage</a>
                                 <td><a class="btn btn-secondary" href="{{ route('admin-course-lesson', $course->slug) }}">Manage</a>
                                 </td>
-                                <td class="text-end">
+                                <td class="text-end d-flex gap-2">
                                     <a  href="{{ route('admin-course-edit',$course->slug) }}" class="btn btn-sm btn-outline-primary" >Edit</a>
-                                    <button class="btn btn-sm btn-outline-danger" >Delete</button>
+                                   <form action="{{ route('admin-course-toggle_status', $course->id) }}" method="POST">
+                                    @csrf
+                                    <button type="submit"
+                                        class="btn btn-sm
+                                         {{ $course->status->value === 'activated' ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                        {{ $course->status->value === 'activated' ? 'Deactive' : 'Active' }}
+                                    </button>
+
+
+                                </form>
                                 </td>
                             </tr>
                         @empty

@@ -65,58 +65,9 @@
                         </td>
                     </tr>
 
-                    <!-- Course Statistics -->
-                  
-                    <!-- Curriculum -->
-                    <tr>
-                        <td style="padding:10px 30px 25px;">
-                            <h2 style="font-size:19px; color:#172554;">Course Curriculum</h2>
+              
+                   
 
-                            <table width="100%" cellpadding="12" cellspacing="0">
-                                <tr style="border-bottom:1px solid #e2e8f0;">
-                                    <td style="font-size:14px;">Introduction to Data Science</td>
-                                    <td align="right" style="font-size:13px; color:#64748b;">28 min</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-size:14px;">Understanding the Conda Environment</td>
-                                    <td align="right" style="font-size:13px; color:#64748b;">37 min</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-size:14px;">Python Refresher (For Data Science)</td>
-                                    <td align="right" style="font-size:13px; color:#64748b;">137 min</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-size:14px;">Claim your Free Developer Tools</td>
-                                    <td align="right" style="font-size:13px; color:#64748b;">6 min</td>
-                                </tr>
-                                <tr>
-                                    <td style="font-size:14px;">Project 1 - Coders of Delhi</td>
-                                    <td align="right" style="font-size:13px; color:#64748b;">59 min</td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-
-                    <!-- Teachers -->
-                    <tr>
-                        <td style="padding:10px 30px 30px;">
-                            <h2 style="font-size:19px; color:#172554;">Meet Your Teachers</h2>
-
-                            <p style="font-size:14px; line-height:1.7;">
-                                <strong>Teacher Arafat</strong><br>
-                                <a href="mailto:teacherarafat@gmail.com" style="color:#2563eb;">
-                                    teacherarafat@gmail.com
-                                </a>
-                            </p>
-
-                            <p style="font-size:14px; line-height:1.7;">
-                                <strong>Md Azizul Rahman</strong><br>
-                                <a href="mailto:mdazizulrahman3616@gmail.com" style="color:#2563eb;">
-                                    mdazizulrahman3616@gmail.com
-                                </a>
-                            </p>
-                        </td>
-                    </tr>
 
                     <!-- Footer -->
                     <tr>

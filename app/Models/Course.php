@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enum\CourseStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -17,9 +18,18 @@ class Course extends Model
         'category_id',
         'thumbnail',
         'level',
-        'slug'
+        'slug',
+        'status'
 
     ];
+
+      protected function casts(): array
+    {
+        return [
+         
+            'status' => CourseStatus::class,
+        ];
+    } 
     public function category() : BelongsTo {
         return $this->belongsTo(Categories::class,'category_id');
     }

@@ -1,11 +1,13 @@
 <?php
 
 use App\Enum\OrderStatus;
+use App\Models\Categories;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\Order;
 use App\Models\Roles;
 use App\Models\User;
+use Illuminate\Support\Facades\App;
 
  function total_student(){
         $student_role = Roles::where('slug', 'student')->firstOrFail();
@@ -22,5 +24,12 @@ use App\Models\User;
  }
  function total_revenue(){
     return Order::where('status',OrderStatus::Paid)->sum('amount');
+ }
+ function getLocale(){
+   // return \Session::get('lang','en');
+   return App::getLocale();
+ }
+ function all_categories(){
+   return Categories::all();
  }
 ?>

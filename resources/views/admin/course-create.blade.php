@@ -23,9 +23,8 @@
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="description">Description</label>
-                    <textarea id="description"  name="description" rows="4"
-                        class="form-control @error('description') is-invalid @enderror"
-                         required>{{ old('description') }}</textarea>
+                    <textarea id="description" name="description" rows="4"
+                        class="form-control @error('description') is-invalid @enderror" required>{{ old('description') }}</textarea>
                     @error('description')
                         <div class="invalid-feedback">
                             {{ $message }}
@@ -34,11 +33,8 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="category">Category</label>
-                    <Select class="form-control @error('category') is-invalid @enderror" name="category">
-                        @foreach ($all_categories as $category)
-                            <Option value="{{ $category->slug }}">{{ $category->name }}</Option>
-                        @endforeach
-                    </Select>
+                    <x-shared.category_dropdown name="category" name="category"
+                        class="{{ $errors->has('category') ? 'is-invalid' : '' }}" />
                     @error('category')
                         <div class="invalid-feedback">
                             {{ $message }}
@@ -61,8 +57,9 @@
 
                 <div class="col-md-6">
                     <label class="form-label" for="price">Price</label>
-                    <input type="number" value="{{ old('price') }}" name="price" step="0.01" min="0" id="price"
-                        class="form-control @error('price') is-invalid @enderror" value="0" required>
+                    <input type="number" value="{{ old('price') }}" name="price" step="0.01" min="0"
+                        id="price" class="form-control @error('price') is-invalid @enderror" value="0"
+                        required>
                     @error('price')
                         <div class="invalid-feedback">
                             {{ $message }}
@@ -71,8 +68,9 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="original_price">Original Price</label>
-                    <input type="number" value="{{ old('original_price') }}" name="original_price" step="0.01" min="0" id="price"
-                        class="form-control @error('original_price') is-invalid @enderror" value="0" required>
+                    <input type="number" value="{{ old('original_price') }}" name="original_price" step="0.01"
+                        min="0" id="price" class="form-control @error('original_price') is-invalid @enderror"
+                        value="0" required>
                     @error('original_price')
                         <div class="invalid-feedback">
                             {{ $message }}

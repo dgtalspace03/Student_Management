@@ -6,6 +6,7 @@ use Livewire\WithPagination;
 use Illuminate\Support\Str;
 use App\Models\Categories;
 use App\Models\Course;
+use App\Enum\CourseStatus;
 new class extends Component {
     use WithPagination;
     public string $heading = '';
@@ -44,6 +45,7 @@ new class extends Component {
         $user=auth()->user();
         if (!$this->isMyCourse) {
             $all_course = Course::query()
+            ->where('status',CourseStatus::ACTIVATED)
             ->when($this->category_id, fn($q) => $q->where('category_id', $this->category_id))
             ->when($this->search, fn($q) => $q->where(fn($sub) => $sub->where('title', 'like', "%$this->search%")
             ->orWhere('description', 'like', "%$this->search%")))
@@ -66,13 +68,7 @@ new class extends Component {
         <h2 class="h2">{{ $heading }}</h2>
         <div class="d-flex align-items-center justify-content-center gap-3">
             <input type="text" class="form-control" placeholder="Search Course" wire:model.live.debounce.300ms="search">
-
-            <select class="form-control" wire:model.live="category_id">
-                <option value="">All</option>
-                @foreach ($this->categories as $category)
-                    <option value="{{ $category->id }}">{{ $category->name }}</option>
-                @endforeach
-            </select>
+            <x-shared.category_dropdown  wire:model.live="category_id"/>
         </div>
     </div>
 

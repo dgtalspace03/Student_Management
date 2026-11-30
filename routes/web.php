@@ -43,9 +43,10 @@ Route::prefix('admin')
         });
 
         Route::get('/course', 'ShowCourse')->name('admin-course');
-        Route::get('/course/create', 'CreateCoursePage')->name('admin-course-create');
+        Route::view('/course/create', 'admin.course-create')->name('admin-course-create');
         Route::post('/course/create', 'CreateCourse')->name('admin-course-create-post');
         Route::get('/course/edit/{slug}', 'EditCoursePage')->name('admin-course-edit');
+        Route::post('/course/{id}/status-toggle', 'Toggle_Course_Status')->name('admin-course-toggle_status');
         Route::post('/course/edit/{slug}', 'EditCourse')->name('admin-course-edit-post');
         Route::get('/course/{slug}/teachers', 'ShowCourseTeacher')->name('admin-course-teacher');
         Route::post('/course/{course_id}/teacher/assign', 'AssaignCourseTeacher')->name('admin-course-teacher-assign');
@@ -87,7 +88,8 @@ Route::prefix('teacher')
 Route::post('/lang/{la}', function ($la) {
     if ($la == 'bn' || $la == 'en') {
         Session::put('lang', $la);
-    }
+        }
+        // dd(Session::get('lang'));
     return redirect()->back();
 })->name('setLanguage');
 
@@ -98,7 +100,10 @@ Route::get('/suspend', function () {
     if ($user->status == UserStatus::ACTIVATED) return redirect('/');
     return view('suspend');
 });
-Route::prefix('payment')->controller(PaymentController::class)->group(function () {
+Route::prefix('payment')
+->middleware('auth')
+
+->controller(PaymentController::class)->group(function () {
         Route::post('/checkout/{course_id}', [
             PaymentController::class,
             'Checkout'

@@ -41,7 +41,7 @@ class PaymentController extends Controller
     public function success(Request $request)
     {
        $sessionId = $request->query('session_id');
-    abort_unless($sessionId, 404);
+      abort_unless($sessionId, 404);
 
     $order = Order::with('course')
         ->where('stripe_session_id', $sessionId)

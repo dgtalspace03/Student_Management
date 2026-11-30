@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Enum\CourseStatus;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Services\StripeService;
-use Illuminate\Http\Request;
+
 use Illuminate\Support\Facades\Auth;
-use Stripe\Invoice;
+
 
 class StudentController extends Controller
 {
@@ -17,9 +18,12 @@ protected StripeService $stripe;
         $this->stripe = $stripe;
     }
  public function CourseDetails($slug){
-   $invoice=$this->stripe->client()->invoices->retrieve('in_1UgQhaAlHQ4SUaR55rFrwle4');
+   
   
     $course=Course::where('slug',$slug)->firstOrFail();
+    if($course->status==CourseStatus::DEACTIVATED){
+        return view('course-unavilable');
+    }
     $student_enrolled=$course->students()->where('users.id',Auth::id())->first()!=null;
    
     $duration=Lesson::where('course_id',$course->id)->sum('duration');

@@ -34,11 +34,11 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="category">Category</label>
-                    <Select class="form-control @error('category') is-invalid @enderror" name="category">
-                        @foreach ($all_categories as $category)
-                            <Option @selected($course->category->slug==$category->slug) value="{{ $category->slug }}">{{ $category->name }}</Option>
-                        @endforeach
-                    </Select>
+                    <x-shared.category_dropdown
+                     name="category"
+                    class="{{ $errors->has('category') ? 'is-invalid' : '' }}"
+                    value="{{ $course->category->slug }}"
+                     />
                     @error('category')
                         <div class="invalid-feedback">
                             {{ $message }}

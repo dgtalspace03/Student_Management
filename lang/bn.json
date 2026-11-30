@@ -1,0 +1,46 @@
+{
+     "All courses": "সকল কোর্স",
+    "My courses": "আমার কোর্সসমূহ",
+     "Student Portal": "শিক্ষার্থী পোর্টাল",
+    "Explore courses, manage your enrollments, and track your learning journey.": "কোর্সসমূহ ঘুরে দেখুন, আপনার ভর্তি হওয়া কোর্সগুলো পরিচালনা করুন এবং শেখার অগ্রগতি পর্যবেক্ষণ করুন।",
+    
+    "Student": "শিক্ষার্থী",
+    "Teacher": "শিক্ষক",
+    "Admin": "অ্যাডমিন",
+    "Available Courses": "উপলব্ধ কোর্সসমূহ",
+    "My Courses": "আমার কোর্সসমূহ",
+    "My Order": "আমার অর্ডার",
+     "__comment_admin": "Admin panel translations",
+     "Administration": "প্রশাসন",
+    "Manage course, student,teacher and member access.": "কোর্স, শিক্ষার্থী, শিক্ষক এবং সদস্যদের প্রবেশাধিকার ও ব্যবস্থাপনা পরিচালনা করুন।",
+    "Total Student": "মোট শিক্ষার্থী",
+    "Total Teacher": "মোট শিক্ষক",
+    "Total Course": "মোট কোর্স",
+    "Total Revenue": "মোট আয়",
+    "Courses": "কোর্সসমূহ",
+    "Teachers": "শিক্ষকরা",
+    "Students": "শিক্ষার্থীরা",
+    "Categories": "ক্যাটাগরিসমূহ",
+    "Orders": "অর্ডারসমূহ",
+    "Enrollments": "ভর্তির তালিকা",
+
+
+    "__comment_auth": "Auth pages translations",
+    "Welcome back": "আবারও স্বাগতম",
+    "Sign in to access your courses, enrollments, and learning progress.": "আপনার কোর্সসমূহ, ভর্তি এবং শেখার অগ্রগতি দেখতে লগইন করুন।",
+    "Email Address": "ইমেইল ঠিকানা",
+    "Password": "পাসওয়ার্ড",
+    "Remember Me": "আমাকে মনে রাখুন",
+    "Sign in": "লগইন করুন",
+    "Forgot Your Password?": "পাসওয়ার্ড ভুলে গেছেন?",
+    "New to Student Manager?": "Student Manager-এ নতুন?",
+    "Create an account": "অ্যাকাউন্ট তৈরি করুন",
+
+    "__comment_teacher": "Teacher pages translations",
+
+   
+    "Courses assigned to you": "আপনার জন্য নির্ধারিত কোর্সসমূহ",
+    "courses": "টি কোর্স",
+    "View Details": "বিস্তারিত দেখুন"
+
+}

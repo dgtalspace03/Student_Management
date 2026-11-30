@@ -20,7 +20,7 @@
 
         <h1 class="h2 fw-bold">{{ __('Welcome back') }}</h1>
         <p class="text-secondary mb-4">
-            {{ __('Sign in to see your borrowed books and reading history.') }}
+            {{ __('Sign in to access your courses, enrollments, and learning progress.') }}
         </p>
 
         {{-- Email --}}
@@ -76,7 +76,7 @@
         @endif
 
         <p class="text-center text-secondary mt-4 mb-0">
-            {{ __('New to PageTurn?') }}
+            {{ __('New to Student Manager?') }}
             <a href="{{ Route::has('register') ? route('register') : '#signup' }}"
                 class="fw-bold text-decoration-none">{{ __('Create an account') }}</a>
         </p>

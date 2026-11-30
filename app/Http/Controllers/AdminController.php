@@ -4,42 +4,38 @@ namespace App\Http\Controllers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Jetstream\DeleteUser;
-use App\Enum\OrderStatus;
+use App\Enum\CourseStatus;
+
 use App\Enum\UserStatus;
 use App\Mail\NewCourse;
-use App\Mail\NewUser;
+
 use App\Models\Categories;
 use App\Models\Course;
 use App\Models\CourseTeacherAssignment;
-use App\Models\Enrollment;
+
 use App\Models\Lesson;
-use App\Models\Order;
+
 use App\Models\Roles;
 use App\Models\User;
 
 use Illuminate\Http\Request;
+
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Hash;
+
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
-
-use Laravel\Jetstream\Jetstream;
-
+use Termwind\Components\Dd;
 
 class AdminController extends Controller
 {
     public function ShowCourse()
     {
+        
         $all_courses = Course::all();
 
         return view('admin.course', compact('all_courses'));
-    }
-    public function CreateCoursePage()
-    {
-        $all_categories = Categories::all();
-        return view('admin.course-create', compact('all_categories'));
     }
     public function CreateCourse(Request $request)
     {
@@ -69,13 +65,13 @@ class AdminController extends Controller
 
 
             $description = $request->input('description');
-            $category_slug = $request->input('category');
+            $category_id = $request->input('category');
             $price = $request->input('price');
             $original_price = $request->input('original_price');
             $thumbnail = $request->file('thumbnail');
             $level = $request->input('level');
 
-            $category = Categories::where('slug', $category_slug)->firstOrFail();
+            $category = Categories::findOrFail($category_id);
 
             $thumbnail_url = $thumbnail->store('thumbnail', 'public');
 
@@ -94,6 +90,7 @@ class AdminController extends Controller
         }
         $student_role = Roles::where('slug', 'student')->firstOrFail();
         $students = User::where('role_id', $student_role->id)->get();
+        // dd($students);
         foreach ($students as $student) {
             Mail::to($student->email)->queue(new NewCourse($course));
         }
@@ -102,17 +99,12 @@ class AdminController extends Controller
     public function EditCoursePage($slug)
     {
         $course = Course::where('slug', $slug)->firstOrFail();
-        $all_categories = Categories::all();
-        return view('admin.course-edit', compact('all_categories', 'course'));
+        
+        return view('admin.course-edit', compact('course'));
     }
     public function EditCourse(Request $request, $slug)
     {
         $course = Course::where('slug', $slug)->firstOrFail();
-
-
-
-
-
         $request->validate([
             'title' => 'required|string|min:3|max:100',
             'description' => 'required|string|min:20|max:400',
@@ -128,13 +120,13 @@ class AdminController extends Controller
 
             $title = $request->input('title');
             $description = $request->input('description');
-            $category_slug = $request->input('category');
+            $category_id = $request->input('category');
             $price = $request->input('price');
             $original_price = $request->input('original_price');
 
             $level = $request->input('level');
 
-            $category = Categories::where('slug', $category_slug)->firstOrFail();
+            $category = Categories::findOrFail($category_id);
             $thumbnail_url = $course->thumbnail;
 
             if ($request->hasFile('thumbnail')) {
@@ -152,11 +144,21 @@ class AdminController extends Controller
                 'thumbnail' => $thumbnail_url,
             ]);
         } catch (\Throwable $th) {
-
+          
             return redirect()->back()->with('error', 'Failed to edit course');
         }
 
         return redirect(route('admin-course'))->with('success', 'Course Edited Successfully');
+    }
+    public function Toggle_Course_Status($id){
+        $course=Course::findOrFail($id);
+        if($course->status==CourseStatus::ACTIVATED){
+            $course->status=CourseStatus::DEACTIVATED;
+        }else{
+            $course->status=CourseStatus::ACTIVATED;
+        }
+        $course->save();
+        return redirect()->back()->with('success','Successfully updated course status');
     }
     public function ShowCourseTeacher($slug)
     {
