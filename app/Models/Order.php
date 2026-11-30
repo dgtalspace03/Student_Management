@@ -16,7 +16,8 @@ class Order extends Model
         'currency',
         'amount',
         'stripe_payment_intent_id',
-        'status'
+        'status',
+        'invoice_id'
 
     ];
     protected function casts(): array

@@ -48,6 +48,7 @@ class StripeWebhookController extends Controller
         Log::info('handlePaid called', [
             'payment_status' => $session->payment_status,
             'order_id'       => $session->metadata->order_id ?? null,
+           
         ]);
 
         if ($session->payment_status !== 'paid') {
@@ -73,6 +74,7 @@ class StripeWebhookController extends Controller
             $order->update([
                 'status'                   => OrderStatus::Paid,
                 'stripe_payment_intent_id' => $session->payment_intent,
+                'invoice_id'               => $session->invoice,
             ]);
 
             Log::info('Order updated to paid', ['id' => $order->id]);

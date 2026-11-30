@@ -67,4 +67,5 @@ class PaymentController extends Controller
         'course' => $order?->course,
     ]);
 }
+
 }

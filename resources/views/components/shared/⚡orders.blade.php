@@ -70,6 +70,7 @@ new class extends Component {
                         <th>Status</th>
                         <th>Transaction</th>
                         <th>Date</th>
+                        <th>Invoice</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -102,6 +103,13 @@ new class extends Component {
                             </td>
                             <td class="small text-muted">
                                 {{ $order->created_at->format('d M Y') }}
+                            </td>
+                            <td>
+                                @if (!$order->invoice_id)
+                                _
+                                @else
+                                    <livewire:shared.invoice-download :invoice-id="$order->invoice_id" />
+                                @endif
                             </td>
                         </tr>
                     @empty

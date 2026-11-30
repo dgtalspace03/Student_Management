@@ -18,7 +18,7 @@ class StripeService
     }
     public function checkout(Order $order)
     {
-   
+
         $session = $this->client()->checkout->sessions->create([
             'line_items' => [
                 [
@@ -28,14 +28,14 @@ class StripeService
                             'name' => $order->course->title,
 
                         ],
-                        'unit_amount' => $order->course->price *100,
+                        'unit_amount' => $order->course->price * 100,
 
                     ],
                     'quantity' => 1
                 ],
-               
+
             ],
-        
+
             'invoice_creation' => [
                 'enabled' => true,
             ],
@@ -55,5 +55,12 @@ class StripeService
         $order->save();
 
         return $session;
+    }
+   public function getInvoice(string $invoiceId)
+    {
+        return $this->stripe->invoices->retrieve(
+            $invoiceId,
+            []
+        );
     }
 }
