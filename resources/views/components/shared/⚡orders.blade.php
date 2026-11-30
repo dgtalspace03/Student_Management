@@ -18,9 +18,9 @@ new class extends Component {
     public function orders()
     {
         if ($this->type == 'student') {
-            return auth()->user()->my_orders()->when($this->selected_status, fn($q) => $q->where('status', $this->selected_status))->orderBy('created_at', 'desc')->paginate(10);
+            return auth()->user()->my_orders()->with('user')->when($this->selected_status, fn($q) => $q->where('status', $this->selected_status))->orderBy('created_at', 'desc')->paginate(10);
         }
-        return Order::query()->when($this->selected_status, fn($q) => $q->where('status', $this->selected_status))->orderBy('created_at', 'desc')->paginate(10);
+        return Order::with('user')->when($this->selected_status, fn($q) => $q->where('status', $this->selected_status))->orderBy('created_at', 'desc')->paginate(10);
     }
 
     public function clear()

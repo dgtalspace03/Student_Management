@@ -18,7 +18,8 @@ Route::middleware([
     'verified',
     'setLocale',
     'student',
-    'status'
+    'status',
+    'web'
 ])->controller(StudentController::class)
     ->group(function () {
         Route::view('/', 'index')->name('home');
@@ -34,7 +35,8 @@ Route::prefix('admin')
         'verified',
         'setLocale',
         'admin',
-        'status'
+        'status',
+        'web'
     ])
     ->controller(AdminController::class)
     ->group(function () {
@@ -78,7 +80,8 @@ Route::prefix('teacher')
         config('jetstream.auth_session'),
         'verified',
         'setLocale',
-        'teacher'
+        'teacher',
+        'web'
     ])
     ->controller(TeacherController::class)
     ->group(function () {
@@ -101,7 +104,7 @@ Route::get('/suspend', function () {
     return view('suspend');
 });
 Route::prefix('payment')
-->middleware('auth')
+->middleware('auth','web')
 
 ->controller(PaymentController::class)->group(function () {
         Route::post('/checkout/{course_id}', [

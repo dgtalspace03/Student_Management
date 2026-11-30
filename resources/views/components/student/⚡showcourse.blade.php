@@ -44,7 +44,7 @@ new class extends Component {
     {
         $user=auth()->user();
         if (!$this->isMyCourse) {
-            $all_course = Course::query()
+            $all_course = Course::with(['students','category'])
             ->where('status',CourseStatus::ACTIVATED)
             ->when($this->category_id, fn($q) => $q->where('category_id', $this->category_id))
             ->when($this->search, fn($q) => $q->where(fn($sub) => $sub->where('title', 'like', "%$this->search%")
@@ -55,6 +55,7 @@ new class extends Component {
             return $all_course;
         }
         return auth()->user()->enrolled_courses()
+        ->with(['students','category'])
         ->when($this->category_id, fn($q) => $q->where('category_id', $this->category_id))
         ->when($this->search, fn($q) => $q->where(fn($sub) => $sub->where('title', 'like', "%$this->search%")
         ->orWhere('description', 'like', "%$this->search%")))

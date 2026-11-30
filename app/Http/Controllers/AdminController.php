@@ -33,7 +33,7 @@ class AdminController extends Controller
     public function ShowCourse()
     {
         
-        $all_courses = Course::all();
+        $all_courses = Course::with(['students','category'])->get();
 
         return view('admin.course', compact('all_courses'));
     }
@@ -98,7 +98,7 @@ class AdminController extends Controller
     }
     public function EditCoursePage($slug)
     {
-        $course = Course::where('slug', $slug)->firstOrFail();
+        $course = Course::with('category')->where('slug', $slug)->firstOrFail();
         
         return view('admin.course-edit', compact('course'));
     }
@@ -162,7 +162,7 @@ class AdminController extends Controller
     }
     public function ShowCourseTeacher($slug)
     {
-        $course = Course::where('slug', $slug)->firstOrFail();
+        $course = Course::with('category')->where('slug', $slug)->firstOrFail();
         $teacher_role = Roles::where('slug', 'teacher')->firstOrFail();
         $unassigned_teacher = User::where('role_id', $teacher_role->id)->whereDoesntHave('courses', function ($q) use ($course) {
             $q->where('course_id', $course->id);
@@ -238,7 +238,7 @@ class AdminController extends Controller
     }
     public function CourseLesson($slug)
     {
-        $course = Course::where('slug', $slug)->firstOrFail();
+        $course = Course::with('lessons')->where('slug', $slug)->firstOrFail();
 
         return view('admin.course-lesson', compact('course'));
     }
@@ -260,10 +260,10 @@ class AdminController extends Controller
         ]);
         return redirect(route('admin-course-lesson', $course->slug));
     }
-    public function UpLesson(Request $request, $course_id, $id)
+    public function UpLesson( $course_id, $id)
     {
         $lesson = Lesson::findOrFail($id);
-        $max_position = Lesson::where('course_id', $course_id)->max('position');
+        
         $cur_pos = $lesson->position;
         if ($lesson->position != 1) {
             $prev_lesson = Lesson::where([
