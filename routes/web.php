@@ -9,7 +9,17 @@ use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Session;
+use Laravel\Jetstream\Http\Controllers\Livewire\UserProfileController;
 
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+    'setLocale',
+])->group(function () {
+    Route::get('/user/profile', [UserProfileController::class, 'show'])
+        ->name('profile.show');
+});
 
 
 Route::middleware([

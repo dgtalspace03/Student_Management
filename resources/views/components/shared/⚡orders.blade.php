@@ -92,7 +92,7 @@ new class extends Component {
                                 </td>
                             @endif
                             <td>{{ $order->course?->title ?? 'Deleted course' }}</td>
-                            <td>${{ number_format($order->amount / 100, 2) }}</td>
+                            <td>${{ number_format($order->amount, 2) }}</td>
                             <td>
                                 <span class="badge {{ $badge }}">
                                     {{ ucfirst(str_replace('_', ' ', $order->status->value)) }}

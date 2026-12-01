@@ -30,7 +30,7 @@ class PaymentController extends Controller
         $order = Order::create([
             'course_id' => $course->id,
             'user_id' => $user->id,
-            'amount' => $course->price * 100,
+            'amount' => $course->price,
             'currency' => 'usd'
         ]);
         $session=$this->stripe->checkout($order);

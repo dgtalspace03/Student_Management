@@ -33,7 +33,7 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="category">Category</label>
-                    <x-shared.category_dropdown name="category" name="category"
+                    <x-shared.category_dropdown name="category" name="category_id"
                         class="{{ $errors->has('category') ? 'is-invalid' : '' }}" />
                     @error('category')
                         <div class="invalid-feedback">

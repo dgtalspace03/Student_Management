@@ -44,53 +44,42 @@ class StripeWebhookController extends Controller
 
     private function handlePaid(Session $session): void
     {
-
-        Log::info('handlePaid called', [
-            'payment_status' => $session->payment_status,
-            'order_id'       => $session->metadata->order_id ?? null,
-           
-        ]);
-
         if ($session->payment_status !== 'paid') {
             return;
         }
 
-        DB::transaction(function () use ($session) {
-            $order = Order::where('id', $session->metadata->order_id ?? null)
-                ->lockForUpdate()
-                ->first();
+        try {
+            DB::transaction(function () use ($session) {
+                $order = Order::where('id', $session->metadata->order_id ?? null)
+                    ->lockForUpdate()
+                    ->first();
 
-            if (! $order) {
-                Log::error('Stripe webhook: order not found', ['session' => $session->id]);
-                return;
-            }
+                if (! $order || $order->status === OrderStatus::Paid) {
+                    return;
+                }
 
-            Log::info('Order found', ['id' => $order->id, 'status' => $order->status]);
+                $order->update([
+                    'status'                   => OrderStatus::Paid,
+                    'stripe_payment_intent_id' => $session->payment_intent,
+                    'invoice_id'               => $session->invoice, // must be nullable
+                ]);
 
-            if ($order->status === OrderStatus::Paid) {
-                return;
-            }
-
-            $order->update([
-                'status'                   => OrderStatus::Paid,
-                'stripe_payment_intent_id' => $session->payment_intent,
-                'invoice_id'               => $session->invoice,
-            ]);
-
-            Log::info('Order updated to paid', ['id' => $order->id]);
-            Log::info('Order Invoice', ['id' => $session->invoice]);
-
-            Enrollment::firstOrCreate(
-                [
+                Enrollment::firstOrCreate([
                     'user_id'   => $order->user_id,
                     'course_id' => $order->course_id,
-                    'order_id' => $order->id,
-                ],
-            );
-            $user = $order->user;
-            $course = $order->course;
-            Mail::to($user->email)->queue(new EnrollmentSuccessMail($user, $course));
-        });
+                    'order_id'  => $order->id,
+                ]);
+            });
+        } catch (\Throwable $e) {
+            Log::error('handlePaid failed: ' . $e->getMessage(), [
+                'file' => $e->getFile() . ':' . $e->getLine(),
+            ]);
+            throw $e; // keep the 500 so Stripe retries
+        }
+
+        // Send mail AFTER the transaction commits
+        $order = Order::with(['user', 'course'])->find($session->metadata->order_id);
+        Mail::to($order->user->email)->queue(new EnrollmentSuccessMail($order->user, $order->course));
     }
     private function handleExpired(Session $session): void
     {

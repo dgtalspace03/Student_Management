@@ -37,21 +37,21 @@
                                 class="text-muted text-decoration-line-through fs-6">${{ $course->original_price }}</small>
                         </h2>
                        @if ($student_enrolled)
-                           <button disabled class="btn btn-secondary w-100 my-3">Already Enrolled</button>
+                           <button disabled class="btn btn-secondary w-100 my-3">{{ __("Already Enrolled") }}</button>
                        @else
                            <form action="{{ route('payment.checkout',$course->id) }}" method="POST">
                         @csrf
-                         <button type="submit" class="btn btn-primary w-100 my-3">Enroll now</button>
+                         <button type="submit" class="btn btn-primary w-100 my-3">{{ __("Enroll Now") }}</button>
                        </form>
                        @endif
 
 
                         <ul class="list-unstyled mb-0">
                             <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Students enrolled</span><strong>{{$course->students->count()}}</strong>
+                                <span class="text-muted">{{ __("Students enrolled") }}</span><strong>{{$course->students->count()}}</strong>
                             </li>
                             <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Duration</span><strong>
+                                <span class="text-muted">{{ __("Duration") }}</span><strong>
                                     @if ($hour > 0)
                                         {{ $hour }} hours
                                     @endif
@@ -61,13 +61,13 @@
                                 </strong>
                             </li>
                             <li class="d-flex justify-content-between py-2 border-bottom">
-                                <span class="text-muted">Level</span><strong>{{$course->level}}</strong>
+                                <span class="text-muted">{{ __("Level") }}</span><strong>{{__($course->level)}}</strong>
                             </li>
                         </ul>
 
                         <!-- Teacher -->
                         <div>
-                            <h2 class="h3 mt-2">Teachers</h2>
+                            <h2 class="h3 mt-2">{{ __("Teachers") }}</h2>
                             @forelse ($course->teachers as $teacher)
                                 <div class="d-flex align-items-center mt-3 gap-2">
                                     <img style="height: 48px; width: 48px;" class=" rounded-circle object-cover"
@@ -79,7 +79,7 @@
                                     </div>
                                 </div>
                             @empty
-                                <p class="text-center">No Teacher Has been assigned to the course.</p>
+                                <p class="text-center">{{ __("No Teacher Has been assigned to the course.") }}</p>
                             @endforelse
                         </div>
 

@@ -1,29 +1,40 @@
 {
-     "All courses": "সকল কোর্স",
+    "All courses": "সকল কোর্স",
     "My courses": "আমার কোর্সসমূহ",
-     "Student Portal": "শিক্ষার্থী পোর্টাল",
+    "Student Portal": "শিক্ষার্থী পোর্টাল",
     "Explore courses, manage your enrollments, and track your learning journey.": "কোর্সসমূহ ঘুরে দেখুন, আপনার ভর্তি হওয়া কোর্সগুলো পরিচালনা করুন এবং শেখার অগ্রগতি পর্যবেক্ষণ করুন।",
-    
+
     "Student": "শিক্ষার্থী",
     "Teacher": "শিক্ষক",
     "Admin": "অ্যাডমিন",
     "Available Courses": "উপলব্ধ কোর্সসমূহ",
     "My Courses": "আমার কোর্সসমূহ",
     "My Order": "আমার অর্ডার",
-     "__comment_admin": "Admin panel translations",
-     "Administration": "প্রশাসন",
+    "__comment_admin": "Admin panel translations",
+    "Administration": "প্রশাসন",
     "Manage course, student,teacher and member access.": "কোর্স, শিক্ষার্থী, শিক্ষক এবং সদস্যদের প্রবেশাধিকার ও ব্যবস্থাপনা পরিচালনা করুন।",
     "Total Student": "মোট শিক্ষার্থী",
+    "students enrolled": "জন শিক্ষার্থী ভর্তি হয়েছে",
     "Total Teacher": "মোট শিক্ষক",
     "Total Course": "মোট কোর্স",
     "Total Revenue": "মোট আয়",
     "Courses": "কোর্সসমূহ",
-    "Teachers": "শিক্ষকরা",
+    "Teachers": "শিক্ষকবৃন্দ",
     "Students": "শিক্ষার্থীরা",
     "Categories": "ক্যাটাগরিসমূহ",
     "Orders": "অর্ডারসমূহ",
     "Enrollments": "ভর্তির তালিকা",
+    "Students enrolled": "ভর্তিকৃত শিক্ষার্থী",
+    "Duration": "সময়কাল",
+    "Level": "স্তর",
+    "Already Enrolled": "ইতোমধ্যে ভর্তি হয়েছেন",
 
+    "Beginner": "একদম নতুনদের জন্য",
+    "Intermediate": "মাঝারি দক্ষতাসম্পন্নদের জন্য",
+    "Advance": "অভিজ্ঞদের জন্য",
+
+    "No Teacher Has been assigned to the course.": "এই কোর্সে এখনো কোনো শিক্ষক নিয়োগ করা হয়নি।",
+    "Enroll Now": "এখনই ভর্তি হোন",
 
     "__comment_auth": "Auth pages translations",
     "Welcome back": "আবারও স্বাগতম",
@@ -35,12 +46,57 @@
     "Forgot Your Password?": "পাসওয়ার্ড ভুলে গেছেন?",
     "New to Student Manager?": "Student Manager-এ নতুন?",
     "Create an account": "অ্যাকাউন্ট তৈরি করুন",
+    "Create your account": "আপনার অ্যাকাউন্ট তৈরি করুন",
+    "Join the library and keep your books together.": "আমাদের প্ল্যাটফর্মে যুক্ত হয়ে আপনার পছন্দের কোর্সগুলোতে ভর্তি হন এবং শেখার যাত্রা শুরু করুন।",
+    
+  
+  
+    "Already a member?": "ইতোমধ্যে অ্যাকাউন্ট রয়েছে?",
+    "Create account": "নতুন অ্যাকাউন্ট তৈরি করুন",
+    "Forgot password?": "পাসওয়ার্ড ভুলে গেছেন?",
+    "No problem. Enter your email address and we will send you a link to choose a new password.": "চিন্তার কিছু নেই। আপনার অ্যাকাউন্টের ইমেইল ঠিকানাটি লিখুন। আমরা আপনাকে নতুন পাসওয়ার্ড সেট করার জন্য একটি লিংক পাঠাব।",
+    "Back to sign in": "লগইন পেজে ফিরে যান",
+    "Email Password Reset Link": "পাসওয়ার্ড রিসেট করার লিংক পাঠান",
+
 
     "__comment_teacher": "Teacher pages translations",
 
-   
     "Courses assigned to you": "আপনার জন্য নির্ধারিত কোর্সসমূহ",
     "courses": "টি কোর্স",
-    "View Details": "বিস্তারিত দেখুন"
+    "View Details": "বিস্তারিত দেখুন",
 
+    "__comment_profile": "Profile pages translations",
+
+     "Profile": "আমার প্রোফাইল",
+    "Profile Information": "ব্যক্তিগত তথ্য",
+    "Update your account's profile information and email address.": "আপনার ব্যক্তিগত তথ্য ও ইমেইল ঠিকানা হালনাগাদ করুন।",
+    "Photo": "প্রোফাইল ছবি",
+    "Name": "নাম",
+    "Email": "ইমেইল ঠিকানা",
+    "Your email address is unverified.": "আপনার ইমেইল ঠিকানাটি এখনো যাচাই করা হয়নি।",
+    "Click here to re-send the verification email.": "যাচাইকরণ ইমেইলটি আবার পাঠাতে এখানে ক্লিক করুন।",
+     "Select A New Photo": "নতুন  ছবি নির্বাচন করুন",
+    "Remove Photo": " ছবি সরিয়ে ফেলুন",
+    "Save": "পরিবর্তন সংরক্ষণ করুন",
+
+    "Update Password": "পাসওয়ার্ড পরিবর্তন করুন",
+    "Ensure your account is using a long, random password to stay secure.": "আপনার অ্যাকাউন্টের নিরাপত্তা নিশ্চিত করতে শক্তিশালী ও অনুমান করা কঠিন এমন পাসওয়ার্ড ব্যবহার করুন।",
+    "Current Password": "বর্তমান পাসওয়ার্ড",
+    "New Password": "নতুন পাসওয়ার্ড",
+    "Confirm Password": "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+
+    "Two Factor Authentication": "টু-ফ্যাক্টর অথেনটিকেশন",
+    "Add additional security to your account using two factor authentication.": "টু-ফ্যাক্টর অথেনটিকেশন চালু করে আপনার অ্যাকাউন্টে অতিরিক্ত নিরাপত্তা যোগ করুন।",
+    "You have not enabled two factor authentication.": "আপনি এখনো টু-ফ্যাক্টর অথেনটিকেশন চালু করেননি।",
+    "When two factor authentication is enabled, you will be prompted for a secure, random token during authentication. You may retrieve this token from your phone's Google Authenticator application.": "টু-ফ্যাক্টর অথেনটিকেশন চালু থাকলে লগইন করার সময় আপনাকে একটি নিরাপত্তা কোড দিতে হবে। এই কোডটি আপনার ফোনের Google Authenticator অ্যাপ থেকে সংগ্রহ করতে পারবেন।",
+    "Enable": "চালু করুন",
+
+    "Browser Sessions": "সক্রিয় ডিভাইস ও ব্রাউজার",
+    "Manage and log out your active sessions on other browsers and devices.": "অন্যান্য ব্রাউজার ও ডিভাইসে আপনার অ্যাকাউন্টের সক্রিয় সেশনগুলো পরিচালনা করুন এবং প্রয়োজনে সেগুলো থেকে লগআউট করুন।",
+    "If necessary, you may log out of all of your other browser sessions across all of your devices. Some of your recent sessions are listed below; however, this list may not be exhaustive. If you feel your account has been compromised, you should also update your password.": "প্রয়োজনে আপনার অন্যান্য সব ডিভাইস ও ব্রাউজার থেকে লগআউট করতে পারবেন। নিচে আপনার সাম্প্রতিক কিছু সক্রিয় সেশনের তালিকা দেওয়া হয়েছে, তবে এখানে সব সেশন নাও থাকতে পারে। আপনার অ্যাকাউন্টের নিরাপত্তা নিয়ে কোনো সন্দেহ হলে পাসওয়ার্ডও পরিবর্তন করুন।",
+    "Log Out Other Browser Sessions": "অন্যান্য সব ডিভাইস থেকে লগআউট করুন",
+
+    "Delete Account": "অ্যাকাউন্ট মুছে ফেলুন",
+    "Permanently delete your account.": "আপনার অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলুন।",
+    "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.": "অ্যাকাউন্ট মুছে ফেলার পর এর সঙ্গে সম্পর্কিত সব তথ্য ও ডেটা স্থায়ীভাবে মুছে যাবে। তাই অ্যাকাউন্ট মুছে ফেলার আগে প্রয়োজনীয় তথ্য ও ফাইল ডাউনলোড করে সংরক্ষণ করুন।"
 }

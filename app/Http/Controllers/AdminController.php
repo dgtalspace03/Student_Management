@@ -7,6 +7,8 @@ use App\Actions\Jetstream\DeleteUser;
 use App\Enum\CourseStatus;
 
 use App\Enum\UserStatus;
+use App\Http\Requests\EditCourseRequest;
+use App\Http\Requests\StoreCourseRequest;
 use App\Mail\NewCourse;
 
 use App\Models\Categories;
@@ -17,75 +19,33 @@ use App\Models\Lesson;
 
 use App\Models\Roles;
 use App\Models\User;
-
+use App\Services\CourseServices;
+use App\Services\LessonService;
 use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Validator;
-use Termwind\Components\Dd;
 
 class AdminController extends Controller
 {
     public function ShowCourse()
     {
-        
-        $all_courses = Course::with(['students','category'])->get();
+
+        $all_courses = Course::with(['students', 'category'])->get();
 
         return view('admin.course', compact('all_courses'));
     }
-    public function CreateCourse(Request $request)
+    public function CreateCourse(StoreCourseRequest $request)
     {
-        $request->validate([
-            'title' => 'required|string|min:3|max:100'
-        ]);
-        $title = $request->input('title');
-        $slug = Str::slug($title);
-
-        $request->merge([
-            'slug' => $slug
-        ]);
-        $request->validate([
-
-            'description' => 'required|string|min:20|max:400',
-            'category' => 'required|string',
-            'price' => 'required|numeric|min:0|max:100000000',
-            'original_price' => 'required|numeric|min:0|max:100000000',
-            'level' => 'required|string',
-            'thumbnail' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120',
-            'slug' => 'required|unique:courses,slug'
-        ], [
-            'slug.unique' => 'This name already exists. Please choose another name.'
-        ]);
-
+        $validated = $request->validated();
+     
         try {
-
-
-            $description = $request->input('description');
-            $category_id = $request->input('category');
-            $price = $request->input('price');
-            $original_price = $request->input('original_price');
-            $thumbnail = $request->file('thumbnail');
-            $level = $request->input('level');
-
-            $category = Categories::findOrFail($category_id);
-
-            $thumbnail_url = $thumbnail->store('thumbnail', 'public');
-
-            $course = Course::create([
-                'title' => $title,
-                'description' => $description,
-                'category_id' => $category->id,
-                'level' => $level,
-                'original_price' => $original_price,
-                'price' => $price,
-                'thumbnail' => $thumbnail_url,
-                'slug' => $slug
-            ]);
+          $course= CourseServices::Create($validated);
         } catch (\Throwable $th) {
+            Log::error("Error ". $th->getMessage());
             return redirect()->back()->with('error', 'Failed to add course');
         }
         $student_role = Roles::where('slug', 'student')->firstOrFail();
@@ -99,66 +59,35 @@ class AdminController extends Controller
     public function EditCoursePage($slug)
     {
         $course = Course::with('category')->where('slug', $slug)->firstOrFail();
-        
+
         return view('admin.course-edit', compact('course'));
     }
-    public function EditCourse(Request $request, $slug)
+    public function EditCourse(EditCourseRequest $request, $slug)
     {
         $course = Course::where('slug', $slug)->firstOrFail();
-        $request->validate([
-            'title' => 'required|string|min:3|max:100',
-            'description' => 'required|string|min:20|max:400',
-            'category' => 'required|string',
-            'price' => 'required|numeric|min:0|max:100000000',
-            'original_price' => 'required|numeric|min:0|max:100000000',
-            'level' => 'required|string',
-            'thumbnail' => 'image|mimes:jpg,jpeg,png,webp|max:5120',
-
-        ]);
-
+        $validated=$request->validated();
+        
         try {
+    
+        CourseServices::EditCourse($validated,$course);
 
-            $title = $request->input('title');
-            $description = $request->input('description');
-            $category_id = $request->input('category');
-            $price = $request->input('price');
-            $original_price = $request->input('original_price');
-
-            $level = $request->input('level');
-
-            $category = Categories::findOrFail($category_id);
-            $thumbnail_url = $course->thumbnail;
-
-            if ($request->hasFile('thumbnail')) {
-                Storage::disk('public')->delete($course->thumbnail);
-                $thumbnail = $request->file('thumbnail');
-                $thumbnail_url = $thumbnail->store('thumbnail', 'public');
-            }
-            $course->update([
-                'title' => $title,
-                'description' => $description,
-                'category_id' => $category->id,
-                'level' => $level,
-                'original_price' => $original_price,
-                'price' => $price,
-                'thumbnail' => $thumbnail_url,
-            ]);
         } catch (\Throwable $th) {
-          
+
             return redirect()->back()->with('error', 'Failed to edit course');
         }
 
         return redirect(route('admin-course'))->with('success', 'Course Edited Successfully');
     }
-    public function Toggle_Course_Status($id){
-        $course=Course::findOrFail($id);
-        if($course->status==CourseStatus::ACTIVATED){
-            $course->status=CourseStatus::DEACTIVATED;
-        }else{
-            $course->status=CourseStatus::ACTIVATED;
+    public function Toggle_Course_Status($id)
+    {
+        $course = Course::findOrFail($id);
+        if ($course->status == CourseStatus::ACTIVATED) {
+            $course->status = CourseStatus::DEACTIVATED;
+        } else {
+            $course->status = CourseStatus::ACTIVATED;
         }
         $course->save();
-        return redirect()->back()->with('success','Successfully updated course status');
+        return redirect()->back()->with('success', 'Successfully updated course status');
     }
     public function ShowCourseTeacher($slug)
     {
@@ -205,7 +134,7 @@ class AdminController extends Controller
         $assigned_record->delete();
         return redirect()->back();
     }
-  
+
     public function CreateTeacher(Request $request, CreateNewUser $create_new_user)
     {
         $teacher = $create_new_user->create($request->all(), 'teacher');
@@ -226,15 +155,16 @@ class AdminController extends Controller
     }
 
 
-    public function Toggle_Student_Status($id){
-        $student=User::findOrFail($id);
-        if($student->status===UserStatus::ACTIVATED){
-            $student->status=UserStatus::DEACTIVATED;
-        }else{
-            $student->status=UserStatus::ACTIVATED;
+    public function Toggle_Student_Status($id)
+    {
+        $student = User::findOrFail($id);
+        if ($student->status === UserStatus::ACTIVATED) {
+            $student->status = UserStatus::DEACTIVATED;
+        } else {
+            $student->status = UserStatus::ACTIVATED;
         }
         $student->save();
-        return redirect()->back()->with('success','Successfully changed student status');
+        return redirect()->back()->with('success', 'Successfully changed student status');
     }
     public function CourseLesson($slug)
     {
@@ -245,76 +175,41 @@ class AdminController extends Controller
     public function CreateLesson(Request $request, $id)
     {
         $course = Course::findOrFail($id);
-        $position = Lesson::where('course_id', $course->id)->max('position') + 1;
-        $request->validate([
-            'title' => 'required|string|min:4|max:100',
-            'duration' => 'numeric|min:1|max:1000'
-        ]);
-        $title = $request->input('title');
-        $duration = $request->input('duration');
-        Lesson::create([
-            'title' => $title,
-            'duration' => $duration,
-            'course_id' => $course->id,
-            'position' => $position
-        ]);
-        return redirect(route('admin-course-lesson', $course->slug));
+        $validated= $request->validate([
+             'title' => 'required|string|min:4|max:100',
+             'duration' => 'numeric|min:1|max:1000'
+         ]);
+         try {
+            LessonService::CreateLesson($validated,$course);
+         } catch (\Throwable $th) {
+            Log::error("LessonCreateError".$th->getMessage());
+            return redirect()->back()->with('error','Failed to create Lesson');
+         }
+      
+        return redirect(route('admin-course-lesson', $course->slug))->with('success','Lesson added successfully');
     }
-    public function UpLesson( $course_id, $id)
+    public function UpLesson(string $course_id,string $id)
     {
-        $lesson = Lesson::findOrFail($id);
-        
-        $cur_pos = $lesson->position;
-        if ($lesson->position != 1) {
-            $prev_lesson = Lesson::where([
-                'course_id' => $course_id,
-                'position' => $cur_pos - 1
-            ])->firstOrFail();
-            $lesson->position = $cur_pos - 1;
-            $prev_lesson->position = $cur_pos;
-            $lesson->save();
-            $prev_lesson->save();
-        }
+        LessonService::UpLesson($course_id,$id);
         return redirect()->back();
     }
     public function DownLesson($course_id, $id)
     {
-        $lesson = Lesson::findOrFail($id);
-        $max_position = Lesson::where('course_id', $course_id)->max('position');
-        $cur_pos = $lesson->position;
-        if ($lesson->position != $max_position) {
-            $next_lesson = Lesson::where([
-                'course_id' => $course_id,
-                'position' => $cur_pos + 1
-            ])->firstOrFail();
-            $lesson->position = $cur_pos + 1;
-            $next_lesson->position = $cur_pos;
-            $lesson->save();
-            $next_lesson->save();
-        }
+        LessonService::DownLesson($course_id,$id);
         return redirect()->back();
     }
 
     public function DeleteLesson($id)
     {
-
-
         try {
-            DB::transaction(function () use ($id) {
-                $lesson = Lesson::findOrFail($id);
-                $position = $lesson->position;
-                Lesson::where('course_id', $lesson->course_id)
-                    ->where('position', '>', $position)
-                    ->decrement('position');
-                $lesson->delete();
-            });
+        LessonService::DeleteLesson($id);
 
             return redirect()->back()->with('success', 'Lesson Deleted Successfully');
         } catch (\Throwable $th) {
             return redirect()->back()->with('error', 'Failed to delete lesson');
         }
     }
-  
+
     public function CreateCategories(Request $request)
 
     {
@@ -350,8 +245,4 @@ class AdminController extends Controller
         $category->delete();
         return redirect()->back()->with('success', "Category Deleted Successfully/");
     }
-
-   
-
-    
 }

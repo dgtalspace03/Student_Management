@@ -100,7 +100,7 @@ new class extends Component
                                     @endif
                                 </td>
                                 <td>
-                                    {{ $enrollment->order ? '$' . number_format($enrollment->order->amount / 100, 2) : '-' }}
+                                    {{ $enrollment->order ? '$' . number_format($enrollment->order->amount, 2) : '-' }}
                                 </td>
                                 <td class="small text-muted">
                                     {{ $enrollment->created_at->format('d M Y') }}

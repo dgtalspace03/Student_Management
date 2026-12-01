@@ -31,7 +31,7 @@
             <div class="col">
                 <div class="stat-card">
                     <div class="stat-label">{{__("Total Revenue")}}</div>
-                    <div class="stat-number">{{ total_revenue()/100 }}$</div>
+                    <div class="stat-number">{{ total_revenue() }}$</div>
                 </div>
             </div>
         </div>

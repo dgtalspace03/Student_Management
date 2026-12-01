@@ -41,12 +41,13 @@ new class extends Component
 ?>
 
 
-<div>
+
     <button
         wire:click="downloadInvoice"
         wire:loading.attr="disabled"
         wire:target="downloadInvoice"
-        class="btn btn-primary"
+        class="btn btn-primary text-sm-center"
+        style="height: 50px"
     >
         <span wire:loading.remove wire:target="downloadInvoice">
             <i class="bi bi-download me-1"></i>
@@ -58,9 +59,4 @@ new class extends Component
         </span>
     </button>
 
-    @error('invoice')
-        <div class="text-danger mt-2">
-            {{ $message }}
-        </div>
-    @enderror
-</div>
+
