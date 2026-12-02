@@ -9,6 +9,10 @@ new class extends Component {
     use WithPagination;
     public string $target = '';
     public string $search='';
+    public function updatingSearch(): void
+{
+    $this->resetPage();
+}
     public function mount(string $target): void
     {
         $this->target = $target;
@@ -28,7 +32,7 @@ new class extends Component {
 
 <div class="card shadow-sm">
     <div class="card-header bg-white d-flex justify-content-between align-items-center gap-2">
-        <span class="fw-semibold">All {{ $this->target }} <span class="text-muted fw-normal">({{ $this->users->count() }})</span></span>
+        <span class="fw-semibold">All {{ $this->target }} <span class="text-muted fw-normal">({{ $this->users->total() }})</span></span>
         <input type="text" class="form-control form-control-sm" style="max-width:200px;" placeholder="Search {{ $this->target }}"
             wire:model.live.debounce.300ms="search">
     </div>

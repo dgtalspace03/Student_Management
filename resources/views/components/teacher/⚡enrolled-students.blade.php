@@ -32,7 +32,7 @@ new class extends Component
   <div class="card shadow-sm">
         <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
             <span class="fw-semibold">Enrolled students <span
-                    class="text-muted fw-normal">({{ $this->students->count() }})</span></span>
+                    class="text-muted fw-normal">({{ $this->students->total() }})</span></span>
             <input type="text" wire:model.live.debounce.300ms="search"  class="form-control" style="max-width:260px;" placeholder="Search student">
         </div>
         <div class="table-responsive">

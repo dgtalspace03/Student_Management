@@ -5,14 +5,16 @@ use Livewire\Attributes\Computed;
 use App\Models\Categories;
 use Livewire\WithPagination;
 new class extends Component {
-     use WithPagination;
-    public string $search="";
+    use WithPagination;
+    public string $search = '';
+    public function updatingSearch(): void
+    {
+        $this->resetPage();
+    }
     #[Computed]
     public function all_categories()
     {
-        return Categories::query()
-        ->when($this->search,fn($q)=>$q->where('name','like',"%$this->search%"))
-        ->paginate(10);
+        return Categories::query()->when($this->search, fn($q) => $q->where('name', 'like', "%$this->search%"))->paginate(10);
     }
 };
 ?>
@@ -20,7 +22,8 @@ new class extends Component {
 <div class="col-lg-8">
     <div class="card shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center gap-2">
-            <span class="fw-semibold">All categories <span class="text-muted fw-normal">({{ $this->all_categories->count() }})</span></span>
+            <span class="fw-semibold">All categories <span
+                    class="text-muted fw-normal">({{ $this->all_categories->total() }})</span></span>
             <input type="text" class="form-control form-control-sm" style="max-width:200px;"
                 placeholder="Search category" wire:model.live.debounce.300ms="search">
         </div>
@@ -64,9 +67,9 @@ new class extends Component {
             </table>
         </div>
 
-         <div class="mt-3 px-2">
+        <div class="mt-3 px-2">
             {{ $this->all_categories->links('livewire::bootstrap') }}
         </div>
     </div>
-    
+
 </div>

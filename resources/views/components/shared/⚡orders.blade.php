@@ -9,6 +9,10 @@ new class extends Component {
     use WithPagination;
     public string $selected_status = '';
     public string $type = '';
+    public function updatingSelectedStatus(): void
+    {
+        $this->resetPage();
+    }
     public function mount(string $type): void
     {
         $this->type = $type;
@@ -34,7 +38,10 @@ new class extends Component {
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">Orders</h4>
-
+        <div class="text-end">
+            <div class="text-muted small">Total Orders</div>
+            <div class="fw-bold fs-5">{{ $this->orders->total() }}</div>
+        </div>
     </div>
 
     {{-- Filter --}}
@@ -106,7 +113,7 @@ new class extends Component {
                             </td>
                             <td>
                                 @if (!$order->invoice_id)
-                                _
+                                    _
                                 @else
                                     <livewire:shared.invoice-download :invoice-id="$order->invoice_id" />
                                 @endif

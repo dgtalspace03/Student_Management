@@ -16,7 +16,7 @@ class admin
      */
     public function handle(Request $request, Closure $next): Response
     {
-          $user_role= Auth::user()->role->slug;
+        $user_role= Auth::user()->role->slug;
         if($user_role!='admin'){
             return abort(401,'You are not authorized to visit the page');
         }

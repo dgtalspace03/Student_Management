@@ -9,7 +9,7 @@
             <div>
                 <h2 class="h2 mb-1">{{ $course->title }}</h2>
                 <span class="badge text-bg-primary">{{ $course->category->name }}</span>
-                <span class="text-muted ms-2">8,250 students enrolled</span>
+                <span class="text-muted ms-2">{{ $course->students->count() }} students enrolled</span>
             </div>
         </div>
 

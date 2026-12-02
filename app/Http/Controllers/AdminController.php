@@ -41,18 +41,22 @@ class AdminController extends Controller
     public function CreateCourse(StoreCourseRequest $request)
     {
         $validated = $request->validated();
-     
+
         try {
-          $course= CourseServices::Create($validated);
+            $course = CourseServices::Create($validated);
         } catch (\Throwable $th) {
-            Log::error("Error ". $th->getMessage());
+            Log::error("Error " . $th->getMessage());
             return redirect()->back()->with('error', 'Failed to add course');
         }
         $student_role = Roles::where('slug', 'student')->firstOrFail();
         $students = User::where('role_id', $student_role->id)->get();
         // dd($students);
-        foreach ($students as $student) {
-            Mail::to($student->email)->queue(new NewCourse($course));
+        foreach ($students as $index => $student) {
+            Mail::to($student->email)
+                ->later(
+                    now()->addSeconds(($index + 1) * 2),
+                    new NewCourse($course)
+                );
         }
         return redirect(route('admin-course'))->with('success', 'Course Added Successfully');
     }
@@ -65,12 +69,11 @@ class AdminController extends Controller
     public function EditCourse(EditCourseRequest $request, $slug)
     {
         $course = Course::where('slug', $slug)->firstOrFail();
-        $validated=$request->validated();
-        
-        try {
-    
-        CourseServices::EditCourse($validated,$course);
+        $validated = $request->validated();
 
+        try {
+
+            CourseServices::EditCourse($validated, $course);
         } catch (\Throwable $th) {
 
             return redirect()->back()->with('error', 'Failed to edit course');
@@ -123,7 +126,7 @@ class AdminController extends Controller
             'course_id' => $course->id,
             'teacher_id' => $teacher->id
         ]);
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Teacher Added Successfully.');
     }
     public function RemoveCourseTeacher($course_id, $teacher_id)
     {
@@ -132,14 +135,14 @@ class AdminController extends Controller
             'teacher_id' => $teacher_id
         ])->firstOrFail();
         $assigned_record->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Teacher Removed Successfully.');
     }
 
     public function CreateTeacher(Request $request, CreateNewUser $create_new_user)
     {
         $teacher = $create_new_user->create($request->all(), 'teacher');
         if ($teacher->id) {
-            return redirect(route('admin-teacher'));
+            return redirect(route('admin-teacher'))->with('success', 'New Teacher Added Successfully.');
         }
         return redirect()->back();
     }
@@ -175,34 +178,34 @@ class AdminController extends Controller
     public function CreateLesson(Request $request, $id)
     {
         $course = Course::findOrFail($id);
-        $validated= $request->validate([
-             'title' => 'required|string|min:4|max:100',
-             'duration' => 'numeric|min:1|max:1000'
-         ]);
-         try {
-            LessonService::CreateLesson($validated,$course);
-         } catch (\Throwable $th) {
-            Log::error("LessonCreateError".$th->getMessage());
-            return redirect()->back()->with('error','Failed to create Lesson');
-         }
-      
-        return redirect(route('admin-course-lesson', $course->slug))->with('success','Lesson added successfully');
+        $validated = $request->validate([
+            'title' => 'required|string|min:4|max:100',
+            'duration' => 'numeric|min:1|max:1000'
+        ]);
+        try {
+            LessonService::CreateLesson($validated, $course);
+        } catch (\Throwable $th) {
+            Log::error("LessonCreateError" . $th->getMessage());
+            return redirect()->back()->with('error', 'Failed to create Lesson');
+        }
+
+        return redirect(route('admin-course-lesson', $course->slug))->with('success', 'Lesson added successfully');
     }
-    public function UpLesson(string $course_id,string $id)
+    public function UpLesson(string $course_id, string $id)
     {
-        LessonService::UpLesson($course_id,$id);
+        LessonService::UpLesson($course_id, $id);
         return redirect()->back();
     }
     public function DownLesson($course_id, $id)
     {
-        LessonService::DownLesson($course_id,$id);
+        LessonService::DownLesson($course_id, $id);
         return redirect()->back();
     }
 
     public function DeleteLesson($id)
     {
         try {
-        LessonService::DeleteLesson($id);
+            LessonService::DeleteLesson($id);
 
             return redirect()->back()->with('success', 'Lesson Deleted Successfully');
         } catch (\Throwable $th) {

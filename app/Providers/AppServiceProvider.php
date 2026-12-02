@@ -5,8 +5,10 @@ namespace App\Providers;
 use App\Models\Roles;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -30,13 +32,14 @@ class AppServiceProvider extends ServiceProvider
         // View::composer('*', function ($view) {
         //     logger('Rendered view: ' . $view->getName());
         // });
+          RateLimiter::for('mail', function (object $job) {
+        return Limit::perSecond(1);
+    });
         View::composer('*::admin', function ($view) {
            
             $student_role = Roles::where('slug', 'student')->firstOrFail();
 
-            $total_student = User::where('role_id', $student_role->id)->count();
-
-            $view->with('total_student', $total_student);
+          
         });
     }
 

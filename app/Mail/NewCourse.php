@@ -6,12 +6,12 @@ use App\Models\Course;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Attachment;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\SerializesModels;
 
-class NewCourse extends Mailable
+class NewCourse extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
@@ -42,7 +42,12 @@ class NewCourse extends Mailable
             markdown: 'emails.newcourse',
         );
     }
-
+    public function middleware(): array
+    {
+        return [
+            new RateLimited('mail'),
+        ];
+    }
     /**
      * Get the attachments for the message.
      *

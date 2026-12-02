@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
-use App\Models\CourseTeacherAssignment;
+
 use App\Models\Lesson;
-use Illuminate\Http\Request;
+
 use Illuminate\Support\Facades\Auth;
 
 class TeacherController extends Controller

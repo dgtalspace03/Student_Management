@@ -19,7 +19,7 @@ protected StripeService $stripe;
     }
  public function CourseDetails($slug){
    
-    // dd(config('services.stripe.webhook_secret'));
+
     $course=Course::where('slug',$slug)->firstOrFail();
     if($course->status==CourseStatus::DEACTIVATED){
         return view('course-unavilable');
