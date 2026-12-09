@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>New Course Launched</title>
 </head>
+
 <body style="margin:0; padding:0; background-color:#f4f6f9; font-family:Arial, sans-serif; color:#333;">
 
     <table width="100%" cellpadding="0" cellspacing="0" style="padding:30px 10px;">
@@ -23,21 +24,21 @@
                         </td>
                     </tr>
 
-             
+
                     <tr>
                         <td>
-                            <img src="https://codewithharry.nyc3.cdn.digitaloceanspaces.com/dashboard/course/the-ultimate-job-ready-ai-powered-data-analytics-course/1764230030679-3.png"
-                                alt="Course Thumbnail"
-                                width="600"
-                                style="width:100%; height:auto; display:block;">
+
+                            <img src="{{ asset('storage/' . $course->thumbnail) }}" alt="Course Thumbnail"
+                                width="600" style="width:100%; height:auto; display:block;">
                         </td>
                     </tr>
-
+                    
                     <!-- Course Details -->
                     <tr>
                         <td style="padding:30px;">
 
-                            <span style="background:#dbeafe; color:#1d4ed8; padding:6px 12px; border-radius:20px; font-size:12px;">
+                            <span
+                                style="background:#dbeafe; color:#1d4ed8; padding:6px 12px; border-radius:20px; font-size:12px;">
                                 NEW COURSE
                             </span>
 
@@ -46,11 +47,11 @@
                             </h1>
 
                             <p style="font-size:14px; line-height:1.7; color:#64748b;">
-                               {{ $course->description }}
+                                {{ $course->description }}
 
-                            <!-- Price -->
+                                <!-- Price -->
                             <p style="margin:20px 0;">
-                                <strong style="font-size:25px; color:#172554;">${{$course->price}}</strong>
+                                <strong style="font-size:25px; color:#172554;">${{ $course->price }}</strong>
                                 <del style="color:#94a3b8; margin-left:8px;">${{ $course->original_price }}</del>
                             </p>
 
@@ -65,8 +66,8 @@
                         </td>
                     </tr>
 
-              
-                   
+
+
 
 
                     <!-- Footer -->
@@ -97,4 +98,5 @@
     </table>
 
 </body>
+
 </html>
